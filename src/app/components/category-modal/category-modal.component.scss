@@ -1,0 +1,120 @@
+.modal-content {
+  padding: 16px;
+}
+
+h3 {
+  margin: 16px 0 8px 0;
+  color: var(--ion-color-dark);
+}
+
+.section-title {
+  padding: 0 16px;
+}
+
+// Selector de colores
+.color-selector {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  
+  .color-option {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    
+    &.selected {
+      border-color: var(--ion-color-dark);
+      transform: scale(1.1);
+    }
+    
+    ion-icon {
+      color: white;
+      font-size: 24px;
+    }
+  }
+}
+
+// Selector de iconos
+.icon-selector {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(50px, 1fr));
+  gap: 8px;
+  padding: 12px 0;
+  
+  .icon-option {
+    width: 50px;
+    height: 50px;
+    border: 2px solid var(--ion-color-light);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background-color: var(--ion-color-light);
+    
+    &.selected {
+      border-color: var(--ion-color-primary);
+      background-color: var(--ion-color-primary-tint);
+      transform: scale(1.05);
+    }
+    
+    ion-icon {
+      font-size: 24px;
+      color: var(--ion-color-dark);
+    }
+  }
+}
+
+// Botones del formulario
+.form-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+  
+  ion-button {
+    flex: 1;
+  }
+}
+
+// Icono de categoría en la lista
+.category-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  
+  ion-icon {
+    color: white;
+    font-size: 24px;
+  }
+}
+
+// Estado vacío
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  text-align: center;
+  
+  ion-icon {
+    font-size: 64px;
+    color: var(--ion-color-medium);
+    margin-bottom: 16px;
+  }
+  
+  p {
+    color: var(--ion-color-medium);
+  }
+}

@@ -25,6 +25,9 @@
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
+/* Custom Theme - Vivid Nightfall */
+@import "./theme/vivid-nightfall.css";
+
 /**
  * Ionic Dark Mode
  * -----------------------------------------------------
@@ -35,3 +38,32 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+/* Modal personalizado para vista de tareas */
+.task-detail-modal {
+  --width: 90%;
+  --max-width: 800px;
+  --height: 90%;
+  --border-radius: 16px;
+  --box-shadow: 0 10px 40px rgba(123, 44, 191, 0.5);
+}
+
+@media (max-width: 768px) {
+  .task-detail-modal {
+    --width: 100%;
+    --height: 100%;
+    --border-radius: 0;
+  }
+}
+
+/* Modal de onboarding */
+.onboarding-modal {
+  --width: 100%;
+  --height: 100%;
+  --border-radius: 0;
+  --backdrop-opacity: 1;
+
+  ion-backdrop {
+    --backdrop-opacity: 1;
+  }
+}

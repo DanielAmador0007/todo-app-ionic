@@ -1,0 +1,119 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Gestionar Categorías</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="dismiss()">
+        <ion-icon name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="modal-content">
+    
+    <!-- Formulario para agregar/editar categoría -->
+    <ion-card>
+      <ion-card-content>
+        <h3>{{ editingCategory ? 'Editar Categoría' : 'Nueva Categoría' }}</h3>
+        
+        <ion-item>
+          <ion-label position="stacked">Nombre</ion-label>
+          <ion-input
+            [(ngModel)]="newCategoryName"
+            placeholder="Ej: Deportes"
+            (keyup.enter)="editingCategory ? saveEdit() : addCategory()"
+          ></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Color</ion-label>
+          <div class="color-selector">
+            <div
+              *ngFor="let color of availableColors; trackBy: trackByColor"
+              class="color-option"
+              [style.background-color]="color.value"
+              [class.selected]="selectedColor === color.value"
+              (click)="selectedColor = color.value"
+            >
+              <ion-icon *ngIf="selectedColor === color.value" name="checkmark"></ion-icon>
+            </div>
+          </div>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="stacked">Icono</ion-label>
+          <div class="icon-selector">
+            <div
+              *ngFor="let icon of availableIcons; trackBy: trackByIcon"
+              class="icon-option"
+              [class.selected]="selectedIcon === icon"
+              (click)="selectedIcon = icon"
+            >
+              <ion-icon [name]="icon"></ion-icon>
+            </div>
+          </div>
+        </ion-item>
+
+        <div class="form-buttons">
+          <ion-button
+            *ngIf="editingCategory"
+            expand="block"
+            color="medium"
+            (click)="cancelEdit()"
+          >
+            Cancelar
+          </ion-button>
+          <ion-button
+            expand="block"
+            [disabled]="!newCategoryName.trim()"
+            (click)="editingCategory ? saveEdit() : addCategory()"
+          >
+            <ion-icon slot="start" [name]="editingCategory ? 'create' : 'add'"></ion-icon>
+            {{ editingCategory ? 'Guardar' : 'Agregar' }}
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Lista de categorías existentes -->
+    <h3 class="section-title">Mis Categorías ({{ categories.length }})</h3>
+    
+    <ion-list *ngIf="categories.length > 0">
+      <ion-item *ngFor="let category of categories; trackBy: trackByCategoryId">
+        <div class="category-icon" [style.background-color]="category.color">
+          <ion-icon [name]="category.icon"></ion-icon>
+        </div>
+        
+        <ion-label>
+          <h2>{{ category.name }}</h2>
+          <p>{{ getTaskCount(category.id) }} tareas</p>
+        </ion-label>
+
+        <ion-button
+          slot="end"
+          fill="clear"
+          color="primary"
+          (click)="editCategory(category)"
+        >
+          <ion-icon slot="icon-only" name="create"></ion-icon>
+        </ion-button>
+
+        <ion-button
+          slot="end"
+          fill="clear"
+          color="danger"
+          (click)="deleteCategory(category)"
+        >
+          <ion-icon slot="icon-only" name="trash"></ion-icon>
+        </ion-button>
+      </ion-item>
+    </ion-list>
+
+    <div *ngIf="categories.length === 0" class="empty-state">
+      <ion-icon name="folder-open" size="large"></ion-icon>
+      <p>No hay categorías. ¡Crea tu primera categoría!</p>
+    </div>
+
+  </div>
+</ion-content>

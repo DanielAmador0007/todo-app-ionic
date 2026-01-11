@@ -68,3 +68,18 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Environment files with secrets
+src/environments/environment.ts
+src/environments/environment.prod.ts
+
+# Build outputs
+android/app/build/
+android/build/
+android/.gradle
+ios/App/build/
+
+# APK and IPA files
+*.apk
+*.ipa
+*.aab

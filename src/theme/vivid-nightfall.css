@@ -1,0 +1,122 @@
+/* Vivid Nightfall Color Theme */
+:root {
+  /* Palette Colors */
+  --dark-amethyst-1: #10002b;
+  --dark-amethyst-2: #240046;
+  --indigo-ink: #3c096c;
+  --indigo-velvet: #5a189a;
+  --royal-violet: #7b2cbf;
+  --lavender-purple: #9d4edd;
+  --mauve-magic: #c77dff;
+  --mauve: #e0aaff;
+
+  /* Ionic Color Overrides */
+  --ion-color-primary: #7b2cbf;
+  --ion-color-primary-rgb: 123, 44, 191;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #6c26a8;
+  --ion-color-primary-tint: #8841c5;
+
+  --ion-color-secondary: #9d4edd;
+  --ion-color-secondary-rgb: 157, 78, 221;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #8a44c2;
+  --ion-color-secondary-tint: #a761e0;
+
+  --ion-color-tertiary: #c77dff;
+  --ion-color-tertiary-rgb: 199, 125, 255;
+  --ion-color-tertiary-contrast: #000000;
+  --ion-color-tertiary-contrast-rgb: 0, 0, 0;
+  --ion-color-tertiary-shade: #af6ee0;
+  --ion-color-tertiary-tint: #cd8aff;
+
+  --ion-color-success: #9d4edd;
+  --ion-color-success-rgb: 157, 78, 221;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #8a44c2;
+  --ion-color-success-tint: #a761e0;
+
+  --ion-color-warning: #c77dff;
+  --ion-color-warning-rgb: 199, 125, 255;
+  --ion-color-warning-contrast: #000000;
+  --ion-color-warning-contrast-rgb: 0, 0, 0;
+  --ion-color-warning-shade: #af6ee0;
+  --ion-color-warning-tint: #cd8aff;
+
+  --ion-color-danger: #e0aaff;
+  --ion-color-danger-rgb: 224, 170, 255;
+  --ion-color-danger-contrast: #000000;
+  --ion-color-danger-contrast-rgb: 0, 0, 0;
+  --ion-color-danger-shade: #c596e0;
+  --ion-color-danger-tint: #e3b3ff;
+
+  --ion-background-color: #10002b;
+  --ion-background-color-rgb: 16, 0, 43;
+
+  --ion-text-color: #e0aaff;
+  --ion-text-color-rgb: 224, 170, 255;
+
+  --ion-color-step-50: #1a0038;
+  --ion-color-step-100: #240046;
+  --ion-color-step-150: #2e0054;
+  --ion-color-step-200: #380062;
+  --ion-color-step-250: #420070;
+  --ion-color-step-300: #4c007e;
+  --ion-color-step-350: #56008c;
+  --ion-color-step-400: #60009a;
+  --ion-color-step-450: #6a00a8;
+  --ion-color-step-500: #7400b6;
+  --ion-color-step-550: #7e00c4;
+  --ion-color-step-600: #8800d2;
+  --ion-color-step-650: #9200e0;
+  --ion-color-step-700: #9c00ee;
+  --ion-color-step-750: #a600fc;
+  --ion-color-step-800: #b020ff;
+  --ion-color-step-850: #ba40ff;
+  --ion-color-step-900: #c460ff;
+  --ion-color-step-950: #ce80ff;
+
+  --ion-toolbar-background: #240046;
+  --ion-toolbar-border-color: #3c096c;
+  --ion-toolbar-color: #e0aaff;
+
+  --ion-item-background: #240046;
+  --ion-item-border-color: #3c096c;
+
+  --ion-card-background: #240046;
+}
+
+/* Custom Gradient Backgrounds */
+.gradient-bg {
+  background: linear-gradient(135deg, #10002b 0%, #240046 25%, #3c096c 50%, #5a189a 75%, #7b2cbf 100%);
+}
+
+.gradient-card {
+  background: linear-gradient(135deg, #240046 0%, #3c096c 100%);
+  border: 1px solid #5a189a;
+  border-radius: 12px;
+}
+
+.gradient-button {
+  background: linear-gradient(90deg, #7b2cbf 0%, #9d4edd 100%);
+}
+
+/* Glass morphism effect */
+.glass-card {
+  background: rgba(36, 0, 70, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(157, 78, 221, 0.2);
+  border-radius: 16px;
+}
+
+/* Shadow effects */
+.shadow-violet {
+  box-shadow: 0 4px 20px rgba(123, 44, 191, 0.3);
+}
+
+.shadow-lavender {
+  box-shadow: 0 4px 20px rgba(157, 78, 221, 0.3);
+}

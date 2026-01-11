@@ -1,0 +1,134 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="cancel()">
+        <ion-icon slot="icon-only" name="arrow-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    <ion-title>{{ isEditing ? 'Editar Tarea' : 'Nueva Tarea' }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="saveTask()" [disabled]="!title.trim()">
+        <ion-icon slot="icon-only" name="checkmark"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="gradient-bg">
+  <div class="form-container">
+    <ion-card class="glass-card">
+      <ion-card-content>
+        <ion-item lines="none">
+          <ion-label position="stacked">Título</ion-label>
+          <ion-input
+            [(ngModel)]="title"
+            placeholder="Escribe el título de la tarea..."
+            type="text"
+          ></ion-input>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-label position="stacked">Descripción</ion-label>
+          <ion-textarea
+            [(ngModel)]="description"
+            placeholder="Agrega detalles sobre la tarea..."
+            rows="4"
+            autoGrow="true"
+          ></ion-textarea>
+        </ion-item>
+
+        <ion-item lines="none" *ngIf="categoriesEnabled">
+          <ion-label position="stacked">Categoría</ion-label>
+          <ion-select
+            [(ngModel)]="categoryId"
+            interface="action-sheet"
+            placeholder="Selecciona una categoría"
+          >
+            <ion-select-option value="default">Sin categoría</ion-select-option>
+            <ion-select-option *ngFor="let category of categories" [value]="category.id">
+              {{ category.name }}
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-label position="stacked">Fecha</ion-label>
+          <ion-datetime
+            [(ngModel)]="date"
+            [presentation]="hasTime ? 'date-time' : 'date'"
+            [min]="minDate"
+          ></ion-datetime>
+        </ion-item>
+
+        <ion-item lines="none">
+          <ion-checkbox [(ngModel)]="hasTime">
+            <ion-label>Incluir hora específica</ion-label>
+          </ion-checkbox>
+        </ion-item>
+
+        <ion-item lines="none" *ngIf="hasTime">
+          <ion-checkbox [(ngModel)]="reminderEnabled">
+            <ion-label>Activar recordatorio</ion-label>
+          </ion-checkbox>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="glass-card" *ngIf="images.length > 0 || true">
+      <ion-card-content>
+        <div class="images-header">
+          <h3>Imágenes</h3>
+          <ion-badge [color]="images.length >= 5 ? 'danger' : 'primary'">
+            {{ images.length }} / 5
+          </ion-badge>
+        </div>
+        
+        <ion-grid>
+          <ion-row>
+            <ion-col size="4" *ngFor="let image of images; let i = index">
+              <div class="image-preview">
+                <img [src]="image" alt="Imagen {{i + 1}}" />
+                <ion-button
+                  class="remove-btn"
+                  fill="clear"
+                  size="small"
+                  (click)="removeImage(i)"
+                >
+                  <ion-icon slot="icon-only" name="close"></ion-icon>
+                </ion-button>
+              </div>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+
+        <div class="image-actions">
+          <ion-button expand="block" (click)="takePhoto()" [disabled]="images.length >= 5">
+            <ion-icon slot="start" name="camera"></ion-icon>
+            Tomar Foto
+          </ion-button>
+          <ion-button expand="block" (click)="selectFromGallery()" [disabled]="images.length >= 5">
+            <ion-icon slot="start" name="images"></ion-icon>
+            Seleccionar de Galería
+          </ion-button>
+        </div>
+        <p class="images-note" *ngIf="images.length >= 5">
+          Has alcanzado el límite de 5 imágenes por tarea.
+        </p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Botón de guardar en la parte inferior -->
+    <div class="save-button-container">
+      <ion-button 
+        expand="block" 
+        size="large"
+        class="save-button"
+        (click)="saveTask()" 
+        [disabled]="!title.trim()"
+      >
+        <ion-icon slot="start" name="checkmark"></ion-icon>
+        {{ isEditing ? 'Guardar Cambios' : 'Crear Tarea' }}
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

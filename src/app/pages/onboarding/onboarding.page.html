@@ -1,0 +1,69 @@
+<ion-content class="onboarding-content gradient-bg">
+  <div class="onboarding-container">
+    <!-- Botón cerrar -->
+    <ion-button 
+      fill="clear" 
+      class="skip-button" 
+      (click)="skip()">
+      <ion-icon name="close" slot="icon-only"></ion-icon>
+    </ion-button>
+
+    <!-- Slides -->
+    <div class="slides-wrapper">
+      <div 
+        *ngFor="let slide of slides; let i = index"
+        class="onboarding-slide"
+        [class.active]="i === currentSlideIndex"
+        [class.prev]="i < currentSlideIndex"
+        [class.next]="i > currentSlideIndex">
+        
+        <div class="slide-content">
+          <!-- Ícono grande -->
+          <div class="icon-container" [style.--slide-color]="slide.color">
+            <ion-icon [name]="slide.icon"></ion-icon>
+          </div>
+
+          <!-- Título -->
+          <h1 class="slide-title">{{ slide.title }}</h1>
+
+          <!-- Descripción -->
+          <p class="slide-description">{{ slide.description }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indicadores de página -->
+    <div class="pagination-dots">
+      <span 
+        *ngFor="let slide of slides; let i = index"
+        class="dot"
+        [class.active]="i === currentSlideIndex">
+      </span>
+    </div>
+
+    <!-- Botones de navegación -->
+    <div class="navigation-buttons">
+      <ion-button
+        *ngIf="!isLastSlide"
+        expand="block"
+        class="next-button"
+        (click)="next()">
+        Siguiente
+        <ion-icon name="arrow-forward" slot="end"></ion-icon>
+      </ion-button>
+
+      <ion-button
+        *ngIf="isLastSlide"
+        expand="block"
+        class="finish-button"
+        (click)="finish()">
+        ¡Comenzar!
+      </ion-button>
+    </div>
+
+    <!-- Indicador de progreso -->
+    <div class="progress-indicator">
+      Paso {{ currentSlideIndex + 1 }} de {{ slides.length }}
+    </div>
+  </div>
+</ion-content>

@@ -1,20 +1,161 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="previousWeek()">
+        <ion-icon name="chevron-back"></ion-icon>
+      </ion-button>
+    </ion-buttons>
     <ion-title>
-      Blank
+      <div class="title-content">
+        <ion-icon name="calendar-outline"></ion-icon>
+        <div class="title-text">
+          <div class="main-title">Mis Tareas</div>
+          <div class="week-range">{{ weekRangeText }}</div>
+        </div>
+      </div>
     </ion-title>
+    <ion-buttons slot="end">
+      <ion-button 
+        *ngIf="!isCurrentWeek" 
+        (click)="goToToday()" 
+        class="today-button"
+        [class.today-button-active]="isCurrentWeek">
+        Hoy
+      </ion-button>
+      <ion-button (click)="nextWeek()">
+        <ion-icon name="chevron-forward"></ion-icon>
+      </ion-button>
+    </ion-buttons>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content [fullscreen]="true" class="gradient-bg">
+  <div class="content-container">
+    <!-- Card de estadísticas -->
+    <ion-card class="stats-card glass-card shadow-violet">
+      <ion-card-content>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-number">{{ totalPendingTasks }}</div>
+            <div class="stat-label">Pendientes</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-number completed">{{ totalCompletedTasks }}</div>
+            <div class="stat-label">Completadas</div>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+    <!-- Filtros de categorías -->
+    <div class="categories-filter" *ngIf="categoriesEnabled">
+      <div class="filter-chips-container">
+        <ion-chip
+          [class.active]="selectedCategoryId === 'all'"
+          (click)="selectCategory('all')"
+          class="filter-chip">
+          <ion-icon name="list-outline"></ion-icon>
+          <ion-label>Todas</ion-label>
+          <ion-badge>{{ getCategoryTaskCount('all') }}</ion-badge>
+        </ion-chip>
+
+        <ion-chip
+          *ngFor="let category of categories; trackBy: trackByCategoryId"
+          [class.active]="selectedCategoryId === category.id"
+          [style.--chip-color]="category.color"
+          (click)="selectCategory(category.id)"
+          class="filter-chip">
+          <ion-icon [name]="category.icon"></ion-icon>
+          <ion-label>{{ category.name }}</ion-label>
+          <ion-badge>{{ getCategoryTaskCount(category.id) }}</ion-badge>
+        </ion-chip>
+      </div>
+    </div>
+
+    <!-- Días de la semana -->
+    <div *ngFor="let day of weekDays; trackBy: trackByDay" class="day-section">
+      <div class="day-header">
+        <h2 class="day-title">
+          <span class="day-label">{{ day.label }}</span>
+          <span class="day-name">{{ day.dayName }}</span>
+        </h2>
+        <ion-badge *ngIf="day.tasks.length > 0" color="secondary">
+          {{ day.tasks.length }}
+        </ion-badge>
+      </div>
+
+      <!-- Tareas del día -->
+      <ion-list *ngIf="day.tasks.length > 0" lines="none">
+        <ion-card 
+          *ngFor="let task of day.tasks; trackBy: trackByTaskId" 
+          class="task-card glass-card"
+          [class.completed]="task.completed"
+        >
+          <ion-item lines="none">
+            <ion-checkbox
+              slot="start"
+              [checked]="task.completed"
+              (ionChange)="toggleTask(task.id)"
+            ></ion-checkbox>
+
+            <ion-label (click)="viewTask(task.id)">
+              <h2 [class.line-through]="task.completed">{{ task.title }}</h2>
+              <p *ngIf="task.description" class="task-description">
+                {{ task.description }}
+              </p>
+              <div class="task-meta">
+                <ion-chip 
+                  *ngIf="getTaskCategory(task).id !== 'default'" 
+                  [style.--background]="getTaskCategory(task).color"
+                  class="category-chip"
+                >
+                  <ion-icon [name]="getTaskCategory(task).icon"></ion-icon>
+                  <ion-label>{{ getTaskCategory(task).name }}</ion-label>
+                </ion-chip>
+                <ion-chip *ngIf="task.images && task.images.length > 0" class="images-chip">
+                  <ion-icon name="images"></ion-icon>
+                  <ion-label>{{ task.images.length }}</ion-label>
+                </ion-chip>
+              </div>
+            </ion-label>
+
+            <ion-button
+              slot="end"
+              fill="clear"
+              color="danger"
+              (click)="deleteTask(task.id)"
+            >
+              <ion-icon slot="icon-only" name="trash"></ion-icon>
+            </ion-button>
+          </ion-item>
+        </ion-card>
+      </ion-list>
+
+      <!-- Mensaje cuando no hay tareas -->
+      <div *ngIf="day.tasks.length === 0" class="empty-day" (click)="createTaskForDate(day.date)">
+        <ion-icon name="checkmark" size="small"></ion-icon>
+        <p>No hay tareas programadas</p>
+        <ion-button fill="clear" size="small">
+          <ion-icon slot="start" name="add"></ion-icon>
+          Agregar tarea
+        </ion-button>
+      </div>
+    </div>
   </div>
+
+  <!-- FAB con opciones -->
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button class="gradient-button shadow-lavender">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+    <ion-fab-list side="top">
+      <ion-fab-button (click)="createTask()" color="secondary">
+        <ion-icon name="list-outline"></ion-icon>
+      </ion-fab-button>
+      <ion-fab-button *ngIf="categoriesEnabled" (click)="manageCategories()" color="tertiary">
+        <ion-icon name="folder-outline"></ion-icon>
+      </ion-fab-button>
+    </ion-fab-list>
+  </ion-fab>
 </ion-content>
